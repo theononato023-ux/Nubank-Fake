@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6b20a8">
+  <title>Erro ao abrir este link</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; background: #f7f4fa; color: #25202b;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    main {
+      width: min(100%, 420px); background: white; border-radius: 18px;
+      padding: 34px 28px; text-align: center;
+      box-shadow: 0 12px 40px rgba(45, 20, 60, .10);
+    }
+    .mark {
+      width: 54px; height: 54px; margin: 0 auto 22px; border-radius: 16px;
+      display: grid; place-items: center; color: white; background: #6b20a8;
+      font-size: 27px; font-weight: 700;
+    }
+    h1 { margin: 0 0 12px; font-size: 22px; }
+    p { margin: 0; color: #655d6b; line-height: 1.55; font-size: 15px; }
+    .code { margin-top: 22px; color: #8a8290; font-size: 12px; }
+    .note { margin-top: 26px; padding-top: 16px; border-top: 1px solid #eee8f2;
+      font-size: 11px; color: #9a929f; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true">!</div>
+    <h1>Erro ao abrir este link</h1>
+    <p>Não foi possível carregar a página solicitada.<br>
+       Verifique o endereço e tente novamente mais tarde.</p>
+    <div class="code">Código: LINK-ERROR-404</div>
+    <div class="note">Demonstração fictícia.</div>
+  </main>
+<script>
+  // Conta aberturas somente neste dispositivo/navegador.
+  try {
+    const key = 'brincadeira_link_aberturas';
+    const total = Number(localStorage.getItem(key) || 0) + 1;
+    localStorage.setItem(key, String(total));
+  } catch (_) {
+    // A página continua funcionando mesmo se o armazenamento estiver bloqueado.
+  }
+  window.addEventListener('load', () => {
+    window.setTimeout(() => alert('Você caiu na pegadinha! 😂'), 250);
+  });
+</script>
+</body>
+</html>
